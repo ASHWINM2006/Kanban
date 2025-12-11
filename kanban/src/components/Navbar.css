@@ -1,0 +1,125 @@
+
+.navbar {
+    background: 
+        linear-gradient(135deg, rgba(15, 12, 41, 0.95) 0%, rgba(48, 43, 99, 0.95) 50%, rgba(36, 36, 62, 0.95) 100%),
+        radial-gradient(ellipse at center, rgba(120, 119, 198, 0.2) 0%, transparent 50%);
+    backdrop-filter: blur(15px);
+    padding: 12px 20px; 
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+
+.navbar-list {
+    list-style: none; 
+    display: flex;
+    justify-content: flex-end; 
+    margin: 0; 
+    padding: 0; 
+}
+
+
+.navbar-item {
+    margin: 0 20px; 
+}
+
+
+.navbar-link {
+    text-decoration: none; 
+    color: #ffffff; 
+    font-size: 18px; 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    transition: all 0.3s ease; 
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    padding: 8px 16px;
+    border-radius: 8px;
+    position: relative;
+    display: inline-block;
+}
+
+
+.navbar-link:hover {
+    color: #ffffff; 
+    transform: translateY(-2px); 
+    background: rgba(120, 119, 198, 0.3);
+    box-shadow: 0 4px 15px rgba(120, 119, 198, 0.4);
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+/* Button styles for logout */
+.navbar-button {
+    background: linear-gradient(135deg, rgba(120, 119, 198, 0.6) 0%, rgba(255, 255, 255, 0.1) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.navbar-button:hover {
+    background: linear-gradient(135deg, rgba(120, 119, 198, 0.8) 0%, rgba(255, 255, 255, 0.2) 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(120, 119, 198, 0.5);
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+
+@media (max-width: 768px) {
+    .navbar-list {
+        flex-direction: column;
+        align-items: center; 
+    }
+
+    .navbar-item {
+        margin: 15px 0; 
+    }
+}
+
+
+/* Add cosmic particles effect to navbar */
+.navbar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: 
+        radial-gradient(1px 1px at 20px 10px, rgba(255, 255, 255, 0.3), transparent),
+        radial-gradient(1px 1px at 40px 20px, rgba(255, 255, 255, 0.2), transparent),
+        radial-gradient(1px 1px at 90px 15px, rgba(255, 255, 255, 0.4), transparent),
+        radial-gradient(1px 1px at 130px 25px, rgba(255, 255, 255, 0.2), transparent);
+    background-repeat: repeat;
+    background-size: 150px 40px;
+    animation: navbarSparkle 10s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes navbarSparkle {
+    0%, 100% {
+        opacity: 0.8;
+    }
+    50% {
+        opacity: 0.3;
+    }
+}
+
+/* Ensure navbar content is above the cosmic effect */
+nav ul {
+    position: relative;
+    z-index: 2;
+}
